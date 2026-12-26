@@ -106,10 +106,10 @@ if(!hasil.length)list.textContent='Tidak ada di daftar. Nama yang Anda ketik tet
 function kirim(){
 lanjut.disabled=balik.disabled=true;lanjut.textContent='Mengirim…';
 const data={...d,pertanyaan:Q};
-const gagal=()=>{lanjut.disabled=balik.disabled=false;lanjut.textContent='Kirim jawaban';err.textContent='Jawaban belum terkirim. Periksa koneksi, lalu tekan Kirim lagi.'};
+const gagal=e=>{lanjut.disabled=balik.disabled=false;lanjut.textContent='Kirim jawaban';err.textContent='Jawaban belum terkirim. Penyebab: '+((e&&e.message)||'server menolak tanpa keterangan')};
 if(window.google&&google.script)google.script.run.withSuccessHandler(selesai).withFailureHandler(gagal).simpan(data);
 else if(URL_APPS_SCRIPT)fetch(URL_APPS_SCRIPT,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).then(r=>r.ok?selesai():gagal()).catch(gagal);
-else gagal();
+else gagal(new Error('halaman ini tidak dibuka lewat link Apps Script (/exec) dan URL_APPS_SCRIPT masih kosong'));
 }
 
 function selesai(){
